@@ -1,1 +1,358 @@
+html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artilharia Brasileirão - Figurinhas</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
+  :root {
+    --verde: #00a859;
+    --verde-escuro: #006633;
+    --amarelo: #ffcc00;
+    --dourado: #ffd700;
+    --azul: #0033a0;
+    --vermelho: #e30613;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #004d2e 0%, #00753f 50%, #009956 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #fff;
+    padding: 20px 0 60px;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 20px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    text-align: center;
+    padding: 30px 20px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--amarelo), var(--dourado));
+    color: var(--verde-escuro);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    border-radius: 30px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 var(--verde-escuro), 6px 6px 12px rgba(0,0,0,0.4);
+    background: linear-gradient(180deg, #fff 40%, var(--amarelo) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  header p {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    opacity: 0.9;
+    font-weight: 500;
+  }
+
+  .grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(160deg, #ffffff 0%, #f0f0f0 100%);
+    border-radius: 18px;
+    padding: 6px;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .card-inner {
+    background: linear-gradient(170deg, #fefefe 0%, #e8e8e8 100%);
+    border-radius: 14px;
+    padding: 18px 16px 20px;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(0,168,89,0.15);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 60%; height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    transform: rotate(25deg);
+    transition: left 0.6s;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .card:hover::before {
+    left: 130%;
+  }
+
+  .card:hover {
+    transform: translateY(-12px) scale(1.03) rotate(-1deg);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+  }
+
+  /* Cards do pódio com cores especiais */
+  .card.rank-1 { background: linear-gradient(160deg, var(--dourado), #fff7cc); }
+  .card.rank-2 { background: linear-gradient(160deg, #cfcfcf, #ffffff); }
+  .card.rank-3 { background: linear-gradient(160deg, #e0a062, #fbe2c4); }
+
+  .rank-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 6;
+  }
+
+  .rank-1 .rank-badge { background: linear-gradient(135deg, #ffcc00, #ff9900); color:#5a3d00; }
+  .rank-2 .rank-badge { background: linear-gradient(135deg, #d8d8d8, #999); color:#333; }
+  .rank-3 .rank-badge { background: linear-gradient(135deg, #cd7f32, #8a5418); }
+
+  .club-logo {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+    z-index: 6;
+  }
+
+  .player-photo-wrap {
+    width: 130px;
+    height: 130px;
+    margin: 22px auto 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde), var(--amarelo));
+    padding: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  }
+
+  .player-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #fff;
+  }
+
+  .player-name {
+    text-align: center;
+    color: #111;
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .player-position {
+    text-align: center;
+    display: inline-block;
+    background: var(--verde-escuro);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin: 8px auto 0;
+  }
+
+  .position-wrap {
+    text-align: center;
+  }
+
+  .club-name {
+    text-align: center;
+    color: #444;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  .goals-box {
+    margin: 16px auto 0;
+    background: linear-gradient(135deg, var(--vermelho), #ff5722);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: inset 0 -3px 8px rgba(0,0,0,0.2);
+  }
+
+  .goals-number {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .goals-label {
+    display: block;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+    .player-photo-wrap { width: 100px; height: 100px; }
+    .player-name { font-size: 1.05rem; }
+    .goals-number { font-size: 2rem; }
+    .rank-badge { width: 38px; height: 38px; font-size: 1.05rem; }
+    .club-logo { width: 34px; height: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-badge">⚽ Brasileirão Série A</span>
+  <h1>Artilharia</h1>
+  <p>Os 10 maiores goleadores em formato de figurinha colecionável</p>
+</header>
+
+<main class="grid" id="ranking"></main>
+
+<footer>
+  <p>Dados extraídos da seção de Artilharia • Ranking gerado dinamicamente</p>
+</footer>
+
+<script>
+  // JSON extraído do HTML da seção "Artilharia"
+  const artilharia = [
+    { colocacao: 1, nome: "Viveros", foto: "https://s.sde.globo.com/media/person_role/2026/02/20/photo_140x140_LUOM7VJ.png", clube: "Athletico-PR", escudo: "https://s.sde.globo.com/media/organizations/2019/09/09/Athletico-PR-65x65.png", posicao: "Atacante", gols: 11 },
+    { colocacao: 2, nome: "Pedro", foto: "https://s.sde.globo.com/media/person_role/2025/04/07/photo_140x140_gHhGLJ0.png", clube: "Flamengo", escudo: "https://s.sde.globo.com/media/organizations/2018/04/09/Flamengo-65.png", posicao: "Atacante", gols: 10 },
+    { colocacao: 3, nome: "Carlos Vinícius", foto: "https://s.sde.globo.com/media/person_role/2026/02/09/photo_140x140_GTU3C2P.png", clube: "Grêmio", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/gremio_60x60.png", posicao: "Atacante", gols: 9 },
+    { colocacao: 3, nome: "John Kennedy", foto: "https://s.sde.globo.com/media/person_role/2026/02/20/photo_140x140_mb2rP8h.png", clube: "Fluminense", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/fluminense_60x60.png", posicao: "Atacante", gols: 9 },
+    { colocacao: 4, nome: "Breno Lopes", foto: "https://s.sde.globo.com/media/person_role/2026/02/09/photo_140x140_q6kEOrG.png", clube: "Coritiba", escudo: "https://s.sde.globo.com/media/organizations/2017/03/29/coritiba65.png", posicao: "Atacante", gols: 8 },
+    { colocacao: 5, nome: "Danilo Santos", foto: "https://s.sde.globo.com/media/person_role/2025/07/18/photo_140x140_yLk4Oay.png", clube: "Botafogo", escudo: "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-65.png", posicao: "Volante", gols: 7 },
+    { colocacao: 5, nome: "Arthur Cabral", foto: "https://s.sde.globo.com/media/person_role/2025/06/08/photo_140x140_jCzssZh.png", clube: "Botafogo", escudo: "https://s.sde.globo.com/media/organizations/2019/02/04/botafogo-65.png", posicao: "Atacante", gols: 7 },
+    { colocacao: 5, nome: "Luciano Juba", foto: "https://s.sde.globo.com/media/person_role/2025/04/03/photo_140x140_JYjN0bj.png", clube: "Bahia", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/bahia_60x60.png", posicao: "Lateral-esquerdo", gols: 7 },
+    { colocacao: 5, nome: "Gabriel", foto: "https://s.sde.globo.com/media/person_role/2026/03/27/photo_140x140_z4GBWzj.png", clube: "Santos", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/santos_60x60.png", posicao: "Atacante", gols: 7 },
+    { colocacao: 6, nome: "Flaco López", foto: "https://s.sde.globo.com/media/person_role/2026/05/29/photo_140x140_9u3sUrD.png", clube: "Palmeiras", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/palmeiras_60x60.png", posicao: "Atacante", gols: 6 },
+    { colocacao: 6, nome: "Luciano", foto: "https://s.sde.globo.com/media/person_role/2026/03/27/photo_140x140_Gvi1KDn.png", clube: "São Paulo", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/sao_paulo_60x60.png", posicao: "Atacante", gols: 6 },
+    { colocacao: 6, nome: "Calleri", foto: "https://s.sde.globo.com/media/person_role/2026/02/20/photo_140x140_2u6NnKV.png", clube: "São Paulo", escudo: "https://s.sde.globo.com/media/organizations/2014/04/14/sao_paulo_60x60.png", posicao: "Atacante", gols: 6 }
+  ];
+
+  // Ordena do maior para o menor número de gols e seleciona os 10 primeiros
+  const top10 = [...artilharia]
+    .sort((a, b) => b.gols - a.gols)
+    .slice(0, 10);
+
+  const container = document.getElementById("ranking");
+
+  top10.forEach((jogador, index) => {
+    const posicaoRanking = index + 1; // colocação real do 1º ao 10º
+
+    const card = document.createElement("article");
+    card.className = "card rank-" + posicaoRanking;
+
+    card.innerHTML = `
+      <div class="card-inner">
+        <span class="rank-badge">${posicaoRanking}º</span>
+        <img class="club-logo" src="${jogador.escudo}" alt="Escudo ${jogador.clube}" loading="lazy">
+        <div class="player-photo-wrap">
+          <img class="player-photo" src="${jogador.foto}" alt="${jogador.nome}" loading="lazy">
+        </div>
+        <h2 class="player-name">${jogador.nome}</h2>
+        <div class="position-wrap">
+          <span class="player-position">${jogador.posicao}</span>
+        </div>
+        <p class="club-name">${jogador.clube}</p>
+        <div class="goals-box">
+          <span class="goals-number">${jogador.gols}</span>
+          <span class="goals-label">Gols</span>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
+```
+
+## Resumo do que foi feito
+
+**1. Extração dos dados** — Identifiquei a seção "Artilharia" e extraí: colocação, nome, foto, clube, escudo, posição e gols de cada jogador.
+
+**2. JSON gerado** (incluído dentro do `<script>`):
+```json
+[
+  { "colocacao": 1, "nome": "Viveros", "clube": "Athletico-PR", "posicao": "Atacante", "gols": 11 },
+  { "colocacao": 2, "nome": "Pedro", "clube": "Flamengo", "posicao": "Atacante", "gols": 10 },
+  { "colocacao": 3, "nome": "Carlos Vinícius", "clube": "Grêmio", "posicao": "Atacante", "gols": 9 },
+  { "colocacao": 3, "nome": "John Kennedy", "clube": "Fluminense", "posicao": "Atacante", "gols": 9 },
+  ...
+]
